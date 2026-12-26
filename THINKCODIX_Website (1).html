@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THINKCODIX | Code The Future</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --terminal-bg: #090d16;
+      --accent-blue: #38bdf8;
+      --accent-green: #34d399;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 8%;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-white);
+    }
+
+    .logo span {
+      color: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .nav-btn {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      padding: 0.55rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    section {
+      padding: 5rem 8%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Courier New', monospace;
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 2.3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+      border-left: 5px solid var(--accent-blue);
+      margin-top: 2rem;
+      padding-left: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-green);
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      color: var(--accent-blue);
+      max-width: 750px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      display: inline-block;
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-white);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1.05rem;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+    }
+
+    .card-num {
+      font-family: 'Courier New', monospace;
+      color: var(--accent-green);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .mission-box {
+      background: var(--card-bg);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .mission-box h3 {
+      color: var(--accent-blue);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar {
+      background: var(--card-bg);
+      padding: 1.3rem 1.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .pillar h4 {
+      color: var(--accent-green);
+      font-size: 1.15rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .step {
+      margin-bottom: 1.6rem;
+    }
+
+    .step h3 {
+      color: var(--accent-blue);
+      margin-bottom: 0.3rem;
+    }
+
+    .step p {
+      color: var(--text-muted);
+    }
+
+    .terminal {
+      background: var(--terminal-bg);
+      border: 1px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #eab308; }
+    .dot.green { background: #22c55e; }
+
+    .run-btn {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    pre {
+      font-size: 0.95rem;
+      overflow-x: auto;
+      line-height: 1.55;
+      color: var(--text-white);
+    }
+
+    .c-green { color: var(--accent-green); }
+    .c-blue { color: var(--accent-blue); }
+
+    .terminal-output {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      color: var(--accent-green);
+      font-size: 0.95rem;
+      min-height: 1.8rem;
+    }
+
+    .cta-box {
+      background: var(--card-bg);
+      border: 2px solid var(--accent-blue);
+      border-radius: 16px;
+      padding: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .cta-text {
+      max-width: 650px;
+    }
+
+    .cta-text h2 {
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-text p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .contact-details {
+      font-family: 'Courier New', monospace;
+      margin-top: 1rem;
+      color: var(--accent-blue);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 1rem;
+    }
+
+    .modal-content input,
+    .modal-content select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-white);
+      font-size: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: flex-end;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .about-grid, .demo-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">THINK<span>CODIX</span></div>
+    <ul class="nav-links">
+      <li><a href="#why">Why Coding</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#demo">How It Works</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn" onclick="openModal(event)">Book Free Demo</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">&lt; CODE THE FUTURE /&gt;</div>
+    <h1>THINKCODIX</h1>
+    <p>Empowering Next-Generation Creators Through Practical Coding, Python &amp; Intelligent Software</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary" onclick="openModal(event)">Book a Free Coding Demo &rarr;</a>
+      <a href="#tracks" class="btn-secondary">Explore Coding Tracks</a>
+    </div>
+  </section>
+
+  <section id="why">
+    <span class="section-tag">01 / Why Coding Matters</span>
+    <h2>Bridging the Gap Between Theory and Real Code</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Passive Tech Consumption</h3>
+        <p>Most learners use apps and AI daily without understanding how software actually works under the hood.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Outdated Memorization</h3>
+        <p>Traditional coding lessons focus on dry syntax memorization instead of building real, working projects.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Rapid AI &amp; Tech Shift</h3>
+        <p>Modern careers demand hands-on skills in Python, web development, data, and AI integration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <span class="section-tag">02 / About Us</span>
+    <h2>Who We Are at THINKCODIX</h2>
+    <div class="about-grid">
+      <div class="mission-box">
+        <h3>Our Core Mission</h3>
+        <p style="margin-bottom: 1rem;">THINKCODIX is an innovation-driven coding company dedicated to making programming simple, practical, and exciting.</p>
+        <p style="color: var(--text-muted);">We turn beginners into confident builders by combining structured coding education with real-world software, databases, and AI tools.</p>
+      </div>
+      <div class="pillar-list">
+        <div class="pillar">
+          <h4>Learn by Building</h4>
+          <p>Every concept is taught through hands-on apps, games, and real projects.</p>
+        </div>
+        <div class="pillar">
+          <h4>Logic First, Syntax Second</h4>
+          <p>We train algorithmic thinking so learners can master any programming language.</p>
+        </div>
+        <div class="pillar">
+          <h4>Future-Ready Tech</h4>
+          <p>Focused on Python, SQL, Web Development, and practical AI integration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks">
+    <span class="section-tag">03 / What We Offer</span>
+    <h2>Core Coding Tracks &amp; Solutions</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">&bull; Python</div>
+        <h3>Python Programming</h3>
+        <p>From foundational variables and loops to automation, data analysis, and backend scripts.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">&bull; Web</div>
+        <h3>Web App Development</h3>
+        <p>Building responsive websites and interactive browser tools using HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">&bull; Data</div>
+        <h3>Databases &amp; SQL</h3>
+        <p>Designing structured tables, writing smart queries, and managing real-world data with SQLite.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">&bull; AI</div>
+        <h3>AI &amp; Smart Projects</h3>
+        <p>Integrating modern AI APIs into custom apps to solve everyday problems creatively.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <span class="section-tag">04 / How It Works</span>
+    <h2>From Idea to Working Code in 3 Steps</h2>
+    <div class="demo-grid">
+      <div>
+        <div class="step">
+          <h3>1. Understand the Logic</h3>
+          <p>Break down real problems into simple, visual flowcharts and plain steps.</p>
+        </div>
+        <div class="step">
+          <h3>2. Write Clean Code</h3>
+          <p>Build step-by-step in Python, HTML/JS, or SQL with live mentor guidance.</p>
+        </div>
+        <div class="step">
+          <h3>3. Launch &amp; Showcase</h3>
+          <p>Test, debug, and publish a finished project you can share anywhere.</p>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <button class="run-btn" onclick="runCode()">&#9654; Run Code</button>
+        </div>
+        <pre><span class="c-green"># THINKCODIX - Smart Project Builder</span>
+<span class="c-blue">class ThinkCodixStudent:</span>
+    def __init__(self, name):
+        self.name = name
+        self.skills = ['Python', 'SQL', 'Web']
+
+    <span class="c-blue">def build_project(self, idea):</span>
+        return <span class="c-green">f'{self.name} built {idea}!'</span>
+
+creator = ThinkCodixStudent('Alex')
+<span class="c-blue">print(creator.build_project('AI App'))</span></pre>
+        <div class="terminal-output" id="output">&gt; Click "Run Code" to execute...</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta-box">
+      <div class="cta-text">
+        <span class="section-tag">05 / Next Steps</span>
+        <h2>Ready to Turn Ideas Into Intelligent Code?</h2>
+        <p>Join our interactive coding tracks, explore custom software projects, or partner with THINKCODIX to bring modern tech education to your community.</p>
+        <div class="contact-details">Website: www.thinkcodix.com &nbsp;|&nbsp; Email: hello@thinkcodix.com</div>
+      </div>
+      <div>
+        <a href="#contact" class="btn-primary" onclick="openModal(event)">Book a Free Coding Demo &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="demoModal">
+    <div class="modal-content">
+      <h3>Book a Free THINKCODIX Demo</h3>
+      <form onsubmit="submitForm(event)">
+        <input type="text" id="studentName" placeholder="Your Name" required />
+        <input type="email" id="studentEmail" placeholder="Email Address" required />
+        <select id="trackSelect">
+          <option value="Python Programming">Python Programming</option>
+          <option value="Web App Development">Web App Development</option>
+          <option value="Databases & SQL">Databases &amp; SQL</option>
+          <option value="AI & Smart Projects">AI &amp; Smart Projects</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 THINKCODIX &nbsp;|&nbsp; Coding &amp; Intelligent Tech Solutions
+  </footer>
+
+  <script>
+    function runCode() {
+      const out = document.getElementById('output');
+      out.textContent = '> Running main.py...';
+      setTimeout(() => {
+        out.textContent = '> Output: Alex built AI App! (Process finished with exit code 0)';
+      }, 400);
+    }
+
+    function openModal(e) {
+      e.preventDefault();
+      document.getElementById('demoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('demoModal').style.display = 'none';
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value;
+      const track = document.getElementById('trackSelect').value;
+      alert(`Thanks, ${name}! Your free THINKCODIX demo request for ${track} has been received.`);
+      closeModal();
+    }
+  </script>
+</body>
+</html>
